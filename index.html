@@ -11,11 +11,21 @@
   <title>TMB Magicbox — Crew Studio · Cancún</title>
   <meta property="og:title" content="TMB Magicbox — Crew Studio · Cancún">
   <meta property="og:description" content="Producción audiovisual, branding y contenido digital en Cancún. Drones DJI, cámaras Canon y soluciones creativas 360°.">
-  <meta property="og:image" content="https://tmbmagicbox.studio/og-image.jpg">
-  <meta property="og:url" content="https://tmbmagicbox.studio">
+  <meta property="og:image" content="https://tmbmagicbox.studio/assets/og/og-tmb-v1.jpg">
+  <meta property="og:image:secure_url" content="https://tmbmagicbox.studio/assets/og/og-tmb-v1.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TMB Magicbox · Crew Studio Cancún — Tu marca merece verse. Producción audiovisual, branding y contenido digital.">
+  <meta property="og:url" content="https://tmbmagicbox.studio/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TMB Magicbox">
+  <meta property="og:locale" content="es_MX">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TMB Magicbox — Crew Studio · Cancún">
+  <meta name="twitter:description" content="Producción audiovisual, branding y contenido digital en Cancún. Drones DJI, cámaras Canon y soluciones creativas 360°.">
+  <meta name="twitter:image" content="https://tmbmagicbox.studio/assets/og/og-tmb-v1.jpg">
+  <meta name="twitter:image:alt" content="TMB Magicbox · Crew Studio Cancún — Tu marca merece verse.">
   <meta name="description" content="Producción audiovisual, branding y contenido digital en Cancún. Drones DJI, cámaras Canon y soluciones creativas 360°.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1542,6 +1552,56 @@
       .reviews-slider.slider-outer::before,
       .reviews-slider.slider-outer::after { width: 28px; }
     }
+
+    /* ════════════ COMPARTIR (botón + hoja de compartir) ════════════ */
+    .btn-share { font-family: var(--mont); font-size: 0.78rem; font-weight: 500; color: var(--white); background: rgba(95,158,160,0.08); padding: 0.75rem 1.3rem; border-radius: 6px; border: 1px solid rgba(95,158,160,0.55); display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; letter-spacing: 0.01em; transition: border-color .2s, background .2s, box-shadow .2s; }
+    .btn-share:hover { border-color: var(--teal); background: rgba(95,158,160,0.16); box-shadow: 0 0 18px rgba(95,158,160,0.25); }
+    .btn-share svg, .share-fab svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .share-fab { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 150; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; cursor: pointer; background: rgba(10,10,10,0.82); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,.6), 0 0 18px rgba(95,158,160,.25); opacity: 0; visibility: hidden; transform: translateY(12px) scale(.9); transition: opacity .25s, transform .25s, visibility .25s, border-color .2s, box-shadow .2s; }
+    .share-fab.show { opacity: 1; visibility: visible; transform: none; }
+    .share-fab:hover { border-color: var(--teal); box-shadow: 0 10px 30px rgba(0,0,0,.6), 0 0 26px rgba(95,158,160,.5); }
+    .share-fab svg { width: 21px; height: 21px; }
+    .share-scrim2 { position: fixed; inset: 0; z-index: 9500; background: rgba(0,0,0,.66); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+    .share-sheet { position: fixed; left: 50%; top: 50%; z-index: 9501; width: min(440px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow: auto; transform: translate(-50%, -46%) scale(.97); opacity: 0; visibility: hidden; transition: opacity .25s, transform .25s, visibility .25s; background: rgba(12,12,12,0.97); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 1.1rem 1.1rem 1.2rem; color: var(--white); font-family: var(--mont); box-shadow: 0 24px 60px rgba(0,0,0,.75), 0 0 40px rgba(95,158,160,.14); }
+    body.tmb-share-open .share-scrim2 { opacity: 1; visibility: visible; }
+    body.tmb-share-open .share-sheet { opacity: 1; visibility: visible; transform: translate(-50%, -50%); }
+    body.tmb-share-open { overflow: hidden; }
+    .share-sheet .ss-grab { display: none; }
+    .share-sheet .ss-close { position: absolute; top: .7rem; right: .7rem; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.14); background: rgba(0,0,0,.55); color: #fff; font-size: 18px; line-height: 1; cursor: pointer; z-index: 2; }
+    .share-sheet .ss-close:hover { border-color: var(--teal); }
+    .share-sheet .ss-card { display: block; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #000; }
+    .share-sheet .ss-card img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
+    .share-sheet .ss-card-txt { padding: .6rem .8rem .7rem; border-top: 1px solid rgba(255,255,255,.08); }
+    .share-sheet .ss-card-host { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+    .share-sheet .ss-card-title { font-size: .84rem; font-weight: 600; margin-top: .15rem; }
+    .share-sheet h3 { font-family: var(--bebas); font-weight: 400; font-size: 1.55rem; letter-spacing: .06em; margin: 1rem 0 .1rem; text-align: center; }
+    .share-sheet .ss-sub { text-align: center; font-size: .74rem; color: var(--gray1); margin-bottom: .9rem; }
+    .share-sheet .ss-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; }
+    .share-sheet .ss-item { display: flex; flex-direction: column; align-items: center; gap: .45rem; padding: .75rem .3rem .65rem; border-radius: 12px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03); color: #e9edf2; text-decoration: none; font-family: inherit; font-size: .72rem; font-weight: 500; cursor: pointer; transition: border-color .2s, background .2s, transform .15s; }
+    .share-sheet .ss-item:hover, .share-sheet .ss-item:focus-visible { border-color: rgba(95,158,160,.6); background: rgba(95,158,160,.08); outline: none; }
+    .share-sheet .ss-item:active { transform: scale(.96); }
+    .share-sheet .ss-ico { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #000; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 0 14px rgba(95,158,160,.18); }
+    .share-sheet .ss-ico svg { width: 19px; height: 19px; fill: currentColor; }
+    .share-sheet .ss-ico svg.st { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .share-sheet .ss-item.copied .ss-ico { border-color: var(--teal); color: var(--teal); }
+    .share-sheet .ss-link { display: flex; gap: .5rem; margin-top: .8rem; }
+    .share-sheet .ss-link input { flex: 1; min-width: 0; background: #000; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; color: #cfd3d8; font-family: inherit; font-size: .72rem; padding: .6rem .7rem; }
+    .share-sheet .ss-more { margin-top: .6rem; width: 100%; padding: .75rem; border-radius: 10px; border: 1px solid rgba(255,255,255,.14); background: transparent; color: #fff; font-family: inherit; font-size: .78rem; font-weight: 500; cursor: pointer; }
+    .share-sheet .ss-more:hover { border-color: var(--teal); }
+    .share-toast2 { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); z-index: 9600; transform: translate(-50%, 10px); padding: .7rem 1.1rem; border-radius: 12px; background: rgba(12,12,12,.97); border: 1px solid rgba(95,158,160,.5); color: #fff; font-family: var(--mont); font-size: .78rem; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, transform .25s, visibility .25s; }
+    .share-toast2.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+    @media (max-width: 600px) {
+      .share-fab { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 48px; height: 48px; }
+      .share-sheet { left: 0; right: 0; top: auto; bottom: 0; width: 100%; max-height: 88vh; border-radius: 20px 20px 0 0; border-left: 0; border-right: 0; border-bottom: 0; padding: .4rem 1rem calc(1.1rem + env(safe-area-inset-bottom)); transform: translateY(105%); }
+      body.tmb-share-open .share-sheet { transform: translateY(0); }
+      .share-sheet .ss-grab { display: block; width: 40px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.25); margin: .35rem auto .7rem; }
+      .share-sheet .ss-close { top: .9rem; }
+      .share-sheet .ss-card { display: flex; align-items: stretch; }
+      .share-sheet .ss-card img { width: 42%; aspect-ratio: auto; height: auto; min-height: 74px; }
+      .share-sheet .ss-card-txt { border-top: 0; border-left: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; justify-content: center; padding-right: 2.6rem; }
+      .share-sheet h3 { margin-top: .8rem; font-size: 1.35rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .share-fab, .share-sheet, .share-scrim2, .share-toast2 { transition: none; } }
   </style>
 </head>
 <body>
@@ -1628,6 +1688,9 @@
   <div class="hero-actions">
     <a href="#portafolio" class="btn-primary">Ver portafolio</a>
     <a href="#contacto" class="btn-outline">Cotizar proyecto →</a>
+    <button type="button" class="btn-share" data-share-open aria-haspopup="dialog" aria-controls="tmbShare">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="M8 7l4-4 4 4"/><path d="M6 12v6.5A1.5 1.5 0 007.5 20h9a1.5 1.5 0 001.5-1.5V12"/></svg>Compartir
+    </button>
   </div>
 
   <div class="hero-scroll-hint">
@@ -3315,6 +3378,112 @@ const CLIENTES = [
       })
       .catch(function () {});
   })();
+</script>
+
+<!-- ── COMPARTIR: botón flotante + hoja de compartir ── -->
+<button type="button" class="share-fab" id="tmbShareFab" data-share-open aria-label="Compartir TMB Magicbox" aria-haspopup="dialog" aria-controls="tmbShare">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="M8 7l4-4 4 4"/><path d="M6 12v6.5A1.5 1.5 0 007.5 20h9a1.5 1.5 0 001.5-1.5V12"/></svg>
+</button>
+<div class="share-scrim2" id="tmbShareScrim" aria-hidden="true"></div>
+<div class="share-sheet" id="tmbShare" role="dialog" aria-modal="true" aria-labelledby="tmbShareTtl" aria-hidden="true">
+  <div class="ss-grab" aria-hidden="true"></div>
+  <button type="button" class="ss-close" id="tmbShareClose" aria-label="Cerrar">×</button>
+  <div class="ss-card" aria-hidden="true">
+    <img src="/assets/og/og-tmb-v1.jpg" alt="" decoding="async" fetchpriority="low" width="1200" height="630">
+    <div class="ss-card-txt"><div class="ss-card-host">tmbmagicbox.studio</div><div class="ss-card-title">TMB Magicbox — Crew Studio · Cancún</div></div>
+  </div>
+  <h3 id="tmbShareTtl">Comparte TMB Magicbox</h3>
+  <p class="ss-sub">Tu marca merece verse.</p>
+  <div class="ss-grid">
+      <a class="ss-item" data-net="whatsapp" href="#" target="_blank" rel="noopener"><span class="ss-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>WhatsApp</a>
+      <a class="ss-item" data-net="facebook" href="#" target="_blank" rel="noopener"><span class="ss-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4V10c0-.6.4-1 1-1z"/></svg></span>Facebook</a>
+      <a class="ss-item" data-net="x" href="#" target="_blank" rel="noopener"><span class="ss-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg></span>X</a>
+      <a class="ss-item" data-net="telegram" href="#" target="_blank" rel="noopener"><span class="ss-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.04 15.47l-.37 5.2c.53 0 .76-.23 1.04-.5l2.5-2.39 5.18 3.79c.95.52 1.62.25 1.88-.88l3.4-15.95c.31-1.43-.52-1.99-1.45-1.64L1.2 10.9c-1.39.54-1.37 1.32-.24 1.67l5.12 1.6 11.9-7.5c.56-.37 1.07-.16.65.21z"/></svg></span>Telegram</a>
+      <a class="ss-item" data-net="linkedin" href="#" target="_blank" rel="noopener"><span class="ss-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span>LinkedIn</a>
+      <button type="button" class="ss-item" data-net="copy"><span class="ss-ico"><svg viewBox="0 0 24 24" class="st" aria-hidden="true"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></span><span class="ss-lbl">Copiar link</span></button>
+  </div>
+  <div class="ss-link"><input type="text" id="tmbShareUrl" readonly aria-label="Link para compartir" value="https://tmbmagicbox.studio/"></div>
+  <button type="button" class="ss-more" id="tmbShareMore" hidden>Más opciones…</button>
+</div>
+<div class="share-toast2" id="tmbShareToast" role="status" aria-live="polite"></div>
+<script>
+/* Compartir TMB: cada red lleva ?utm_source=<red>&utm_medium=share para que el contador de visitas sepa de dónde llegó */
+(function () {
+  var BASE = 'https://tmbmagicbox.studio/';
+  var TITLE = 'TMB Magicbox — Crew Studio · Cancún';
+  var TEXT = 'TMB Magicbox · Producción audiovisual, branding y contenido digital en Cancún 🎬✨';
+  var sheet = document.getElementById('tmbShare'), scrim = document.getElementById('tmbShareScrim');
+  var fab = document.getElementById('tmbShareFab'), toast = document.getElementById('tmbShareToast');
+  var more = document.getElementById('tmbShareMore'), urlBox = document.getElementById('tmbShareUrl');
+  if (!sheet) return;
+  var lastFocus = null, toastT = null;
+  function u(net) { return BASE + '?utm_source=' + encodeURIComponent(net) + '&utm_medium=share'; }
+  var E = encodeURIComponent;
+  var links = {
+    whatsapp: function () { return 'https://wa.me/?text=' + E(TEXT + ' ' + u('whatsapp')); },
+    facebook: function () { return 'https://www.facebook.com/sharer/sharer.php?u=' + E(u('facebook')); },
+    x:        function () { return 'https://twitter.com/intent/tweet?text=' + E(TEXT) + '&url=' + E(u('x')); },
+    telegram: function () { return 'https://t.me/share/url?url=' + E(u('telegram')) + '&text=' + E(TEXT); },
+    linkedin: function () { return 'https://www.linkedin.com/sharing/share-offsite/?url=' + E(u('linkedin')); }
+  };
+  sheet.querySelectorAll('a.ss-item').forEach(function (a) { var f = links[a.getAttribute('data-net')]; if (f) a.href = f(); });
+  urlBox.value = u('link');
+  function say(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove('show'); }, 2200); }
+  function open(e) {
+    lastFocus = (e && e.currentTarget) || document.activeElement;
+    sheet.setAttribute('aria-hidden', 'false'); scrim.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('tmb-share-open');
+    document.querySelectorAll('[data-share-open]').forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
+    setTimeout(function () { var f = sheet.querySelector('.ss-item'); if (f) f.focus({ preventScroll: true }); }, 60);
+  }
+  function close() {
+    if (!document.body.classList.contains('tmb-share-open')) return;
+    document.body.classList.remove('tmb-share-open');
+    sheet.setAttribute('aria-hidden', 'true'); scrim.setAttribute('aria-hidden', 'true');
+    document.querySelectorAll('[data-share-open]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('[data-share-open]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); b.addEventListener('click', open); });
+  document.getElementById('tmbShareClose').addEventListener('click', close);
+  scrim.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (!document.body.classList.contains('tmb-share-open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'Tab') {   // mantener el foco dentro de la hoja
+      var f = [].slice.call(sheet.querySelectorAll('a[href],button:not([hidden]),input')).filter(function (x) { return x.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  sheet.querySelectorAll('a.ss-item').forEach(function (a) { a.addEventListener('click', function () { setTimeout(close, 300); }); });
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, bad) {
+      try { urlBox.value = text; urlBox.focus(); urlBox.select(); document.execCommand('copy') ? ok() : bad(); } catch (err) { bad(err); }
+    });
+  }
+  var copyBtn = sheet.querySelector('[data-net="copy"]');
+  copyBtn.addEventListener('click', function () {
+    var lbl = copyBtn.querySelector('.ss-lbl');
+    copy(u('link')).then(function () {
+      copyBtn.classList.add('copied'); lbl.textContent = '¡Copiado!'; say('Link copiado ✨');
+      setTimeout(function () { copyBtn.classList.remove('copied'); lbl.textContent = 'Copiar link'; }, 1800);
+    }, function () { urlBox.focus(); urlBox.select(); say('Copia el link de abajo'); });
+  });
+  urlBox.addEventListener('focus', function () { urlBox.select(); });
+  if (navigator.share) {
+    more.hidden = false;
+    more.addEventListener('click', function () {
+      navigator.share({ title: TITLE, text: TEXT, url: u('share') }).then(close).catch(function () {});
+    });
+  }
+  // Botón flotante: aparece al bajar del hero (en el hero ya está el botón "Compartir")
+  var hero = document.getElementById('hero');
+  function onScroll() { var lim = hero ? hero.offsetHeight * 0.7 : 400; fab.classList.toggle('show', window.scrollY > lim); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
 </script>
 
 <script src="/assets/track.js" defer></script>

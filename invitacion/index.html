@@ -19,6 +19,12 @@
   <meta property="og:locale" content="es_MX">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Invitación">
+  <link rel="manifest" href="manifest.webmanifest">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,67 +36,121 @@
       --gold: #D4AF37;
       --gold-light: #F5E6A8;
       --gold-deep: #A67C1E;
-      --gold-line: rgba(212, 175, 55, 0.55);
       --serif: 'Cinzel', 'Times New Roman', serif;
       --sans: 'Montserrat', system-ui, sans-serif;
+      /* Bottom overlay zone (countdown + Reservar) */
+      --pad-bottom: calc(max(18px, env(safe-area-inset-bottom)) + 10px);
     }
 
-    html, body { height: 100%; background: #000; }
+    html, body {
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
     body {
       color: #fff;
       font-family: var(--sans);
-      overflow: hidden;
       -webkit-font-smoothing: antialiased;
+      position: fixed;
+      inset: 0;
+      width: 100%;
     }
 
-    /* Soft cinematic glow behind the video */
+    /* Full-screen black stage; the video is anchored to the very top */
     .stage {
-      position: relative;
+      position: fixed;
+      top: 0; left: 0; right: 0;
       height: 100vh;
       height: 100svh;
+      height: 100dvh;
+      background: #000;
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
-      gap: clamp(18px, 3.2vh, 36px);
-      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
-      background:
-        radial-gradient(ellipse 60% 45% at 50% 42%, rgba(212, 175, 55, 0.07) 0%, rgba(0,0,0,0) 70%),
-        #000;
+      align-items: flex-start;
+      overflow: hidden;
     }
 
-    /* ── Video ── */
+    /* ── Video frame ── */
     .frame {
       position: relative;
-      aspect-ratio: 9 / 16;
-      height: min(72svh, calc((100vw - 32px) * 16 / 9));
-      max-height: calc(100svh - 230px);
-      border-radius: 18px;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
-      background: #050505;
-      box-shadow:
-        0 0 0 1px rgba(212, 175, 55, 0.22),
-        0 30px 80px rgba(0, 0, 0, 0.9),
-        0 0 60px rgba(212, 175, 55, 0.06);
-      animation: rise 1.4s cubic-bezier(.2,.7,.2,1) both;
+      background: #000;
     }
     video {
+      position: absolute;
+      inset: 0;
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      background: #050505;
+      object-position: center top; /* top of the video = top of the screen */
+      background: #000;
+    }
+    /* Portrait screens taller than 9:16 (most phones): show the full video width,
+       anchored to the top; the lower part is pure black for countdown + Reservar */
+    @media (max-aspect-ratio: 9/16) {
+      video { object-fit: contain; object-position: center top; }
     }
 
+    /* Bottom fade: transparent -> pure black, long and smooth (no visible edge) */
+    .fade-bottom {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: min(62%, 560px);
+      pointer-events: none;
+      z-index: 2;
+      background: linear-gradient(to bottom,
+        rgba(0,0,0,0)    0%,
+        rgba(0,0,0,.02)  8%,
+        rgba(0,0,0,.06) 16%,
+        rgba(0,0,0,.13) 24%,
+        rgba(0,0,0,.23) 32%,
+        rgba(0,0,0,.35) 40%,
+        rgba(0,0,0,.48) 48%,
+        rgba(0,0,0,.62) 56%,
+        rgba(0,0,0,.75) 64%,
+        rgba(0,0,0,.86) 72%,
+        rgba(0,0,0,.93) 80%,
+        rgba(0,0,0,.98) 88%,
+        #000           95%,
+        #000          100%);
+    }
+    /* Side fades (desktop): left/right edges of the video melt into black */
+    .fade-side {
+      display: none;
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 16%;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .fade-left {
+      left: 0;
+      background: linear-gradient(to right,
+        #000 0%, rgba(0,0,0,.92) 12%, rgba(0,0,0,.75) 26%, rgba(0,0,0,.52) 42%,
+        rgba(0,0,0,.30) 58%, rgba(0,0,0,.13) 74%, rgba(0,0,0,.03) 90%, rgba(0,0,0,0) 100%);
+    }
+    .fade-right {
+      right: 0;
+      background: linear-gradient(to left,
+        #000 0%, rgba(0,0,0,.92) 12%, rgba(0,0,0,.75) 26%, rgba(0,0,0,.52) 42%,
+        rgba(0,0,0,.30) 58%, rgba(0,0,0,.13) 74%, rgba(0,0,0,.03) 90%, rgba(0,0,0,0) 100%);
+    }
+
+    /* Sound button: top-right, inside the safe area (below notch) */
     .sound {
       position: absolute;
-      right: 12px;
-      bottom: 12px;
-      width: 40px;
-      height: 40px;
+      top: calc(max(14px, env(safe-area-inset-top)) + 4px);
+      right: calc(max(14px, env(safe-area-inset-right)) + 2px);
+      z-index: 4;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: rgba(0, 0, 0, 0.4);
       -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
       color: var(--gold-light);
@@ -109,7 +169,18 @@
     .sound[aria-pressed="true"] .on { display: inline; }
     .sound[aria-pressed="true"] .off { display: none; }
 
-    /* ── Countdown ── */
+    /* ── Overlay content at the bottom: countdown + Reservar ── */
+    .lower {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(14px, 2.4dvh, 24px);
+      padding: 0 16px var(--pad-bottom);
+    }
+
     .count {
       display: flex;
       align-items: flex-start;
@@ -126,7 +197,7 @@
     .num {
       font-family: var(--serif);
       font-weight: 500;
-      font-size: clamp(34px, 9vw, 58px);
+      font-size: clamp(32px, min(9vw, 6.4dvh), 58px);
       line-height: 1;
       font-variant-numeric: tabular-nums lining-nums;
       font-feature-settings: "tnum" 1, "lnum" 1;
@@ -152,24 +223,16 @@
       font-weight: 300;
       font-size: clamp(8px, 2.2vw, 11px);
       letter-spacing: .34em;
-      text-indent: .34em; /* balance the trailing letter-spacing */
+      text-indent: .34em;
       text-transform: uppercase;
-      color: rgba(212, 175, 55, 0.55);
+      color: rgba(232, 204, 114, 0.75);
     }
     .sep {
       font-family: var(--serif);
-      font-size: clamp(26px, 7vw, 44px);
+      font-size: clamp(24px, 7vw, 44px);
       line-height: 1.05;
-      color: rgba(212, 175, 55, 0.35);
+      color: rgba(212, 175, 55, 0.4);
       transform: translateY(-2px);
-    }
-
-    /* ── Below the video: countdown / "hoy" + Reservar ── */
-    .lower {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: clamp(16px, 2.6vh, 28px);
     }
 
     .reservar {
@@ -183,18 +246,18 @@
       min-width: 220px;
       padding: 14px 48px 13px;
       border-radius: 999px;
-      border: 1px solid rgba(212, 175, 55, 0.7);
-      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.75);
+      background: rgba(0, 0, 0, 0.35);
       color: #EFD98F;
       font-family: var(--serif);
       font-weight: 500;
       font-size: 15px;
       letter-spacing: .32em;
-      text-indent: .32em; /* balance trailing letter-spacing */
+      text-indent: .32em;
       text-transform: uppercase;
       text-decoration: none;
       -webkit-tap-highlight-color: transparent;
-      box-shadow: 0 0 24px rgba(212, 175, 55, 0.08), inset 0 0 18px rgba(212, 175, 55, 0.04);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.10), inset 0 0 18px rgba(212, 175, 55, 0.04);
       transition: color .4s ease, border-color .4s ease, box-shadow .4s ease, transform .2s ease;
       animation: rise 1.4s .45s cubic-bezier(.2,.7,.2,1) both;
     }
@@ -223,7 +286,7 @@
       display: none;
       font-family: var(--serif);
       font-weight: 500;
-      font-size: clamp(26px, 7vw, 44px);
+      font-size: clamp(26px, min(7vw, 5.5dvh), 44px);
       letter-spacing: .08em;
       background: linear-gradient(180deg, #FFF6D0 0%, #F5E6A8 25%, #D4AF37 55%, #E8CC72 80%, #F9EFC0 100%);
       -webkit-background-clip: text;
@@ -241,18 +304,22 @@
       to   { opacity: 1; transform: translateY(0); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .frame, .count, .today, .reservar { animation: none; }
+      .count, .today, .reservar { animation: none; }
     }
 
-    /* Desktop: video ~80vh max, keep countdown visible */
-    @media (min-width: 768px) {
-      .frame { height: min(72svh, calc(100svh - 250px)); border-radius: 20px; }
+    /* Desktop / wide screens: vertical video centered, side edges fade into black */
+    @media (min-width: 768px) and (min-aspect-ratio: 3/4) {
+      .frame {
+        width: auto;
+        height: 100%;
+        aspect-ratio: 9 / 16;
+      }
+      .fade-side { display: block; }
     }
-    /* Short landscape screens: video beside the countdown */
-    @media (orientation: landscape) and (max-height: 520px) {
-      .stage { flex-direction: row; gap: 32px; }
-      .frame { height: calc(100svh - 32px); max-height: none; }
-      .lower { align-items: center; }
+    /* Short screens (small phones, in-app browsers with toolbars) */
+    @media (max-height: 700px) {
+      .lower { gap: 12px; }
+      .reservar { min-height: 48px; padding-top: 12px; padding-bottom: 11px; }
     }
   </style>
 </head>
@@ -270,7 +337,9 @@
           <g class="on"><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></g>
         </svg>
       </button>
-    </div>
+      <div class="fade-side fade-left" aria-hidden="true"></div>
+      <div class="fade-side fade-right" aria-hidden="true"></div>
+      <div class="fade-bottom" aria-hidden="true"></div>
 
     <div class="lower">
     <div class="count" id="count" role="timer" aria-live="off" aria-label="Cuenta regresiva">
@@ -286,6 +355,7 @@
     <p class="today" id="today">¡Hoy es el día!</p>
 
     <a class="reservar" href="https://wa.me/529831196817?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20para%20el%209%20de%20enero%20%F0%9F%8E%89" target="_blank" rel="noopener"><span>Reservar</span></a>
+    </div>
     </div>
   </main>
 
@@ -340,6 +410,38 @@
       video.addEventListener('loadeddata', ready);
       video.addEventListener('playing', ready);
       if (video.readyState >= 2) ready();
+      // Pantalla completa + sonido en el primer toque (excepto "Reservar")
+      var firstTapDone = false;
+      function enterFullscreen() {
+        try {
+          var root = document.documentElement;
+          if (document.fullscreenElement || document.webkitFullscreenElement) return;
+          var req = root.requestFullscreen || root.webkitRequestFullscreen;
+          if (req) {
+            var fp = req.call(root, { navigationUI: 'hide' });
+            if (fp && fp.catch) fp.catch(function () {});
+          }
+        } catch (e) {}
+      }
+      document.addEventListener('click', function (e) {
+        if (firstTapDone) return;
+        var t = e.target;
+        if (t && t.closest && t.closest('.reservar')) return;
+        firstTapDone = true;
+        enterFullscreen();
+        // Si el toque fue en el botón de sonido, ese botón ya decide el sonido
+        if (t && t.closest && t.closest('.sound')) return;
+        try {
+          if (video.muted) {
+            video.muted = false;
+            video.volume = 1;
+            var up = video.play();
+            if (up && up.catch) up.catch(function () {});
+            sync();
+          }
+        } catch (e) {}
+      }, true);
+
       // Intentar reproducir (por si el navegador bloquea el autoplay)
       var p = video.play();
       if (p && p.catch) p.catch(function () {});

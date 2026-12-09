@@ -39,7 +39,7 @@
       --serif: 'Cinzel', 'Times New Roman', serif;
       --sans: 'Montserrat', system-ui, sans-serif;
       /* Bottom overlay zone (countdown + Reservar) */
-      --pad-bottom: calc(max(18px, env(safe-area-inset-bottom)) + 10px);
+      --pad-bottom: calc(max(10px, env(safe-area-inset-bottom)) + 6px);
     }
 
     html, body {
@@ -72,11 +72,18 @@
     }
 
     /* ── Video frame ── */
+    /* Video sized by HEIGHT: 95% of the visible viewport, top at 0, centered horizontally.
+       On narrow phones the sides are cropped (centered), never the bottom. */
     .frame {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 95vh;
+      height: 95svh;
+      height: 95dvh;
+      aspect-ratio: 9 / 16;
+      width: auto;
       background: #000;
     }
     video {
@@ -86,20 +93,15 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top; /* top of the video = top of the screen */
+      object-position: center center;
       background: #000;
-    }
-    /* Portrait screens taller than 9:16 (most phones): show the full video width,
-       anchored to the top; the lower part is pure black for countdown + Reservar */
-    @media (max-aspect-ratio: 9/16) {
-      video { object-fit: contain; object-position: center top; }
     }
 
     /* Bottom fade: transparent -> pure black, long and smooth (no visible edge) */
     .fade-bottom {
       position: absolute;
       left: 0; right: 0; bottom: 0;
-      height: min(62%, 560px);
+      height: min(58%, 560px);
       pointer-events: none;
       z-index: 2;
       background: linear-gradient(to bottom,
@@ -244,16 +246,18 @@
       justify-content: center;
       min-height: 52px;
       min-width: 220px;
-      padding: 14px 48px 13px;
+      padding: 14px 34px 13px;
       border-radius: 999px;
       border: 1px solid rgba(212, 175, 55, 0.75);
       background: rgba(0, 0, 0, 0.35);
       color: #EFD98F;
       font-family: var(--serif);
       font-weight: 500;
-      font-size: 15px;
-      letter-spacing: .32em;
-      text-indent: .32em;
+      font-size: clamp(12px, 3.6vw, 15px);
+      letter-spacing: .18em;
+      text-indent: .18em;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
       text-transform: uppercase;
       text-decoration: none;
       -webkit-tap-highlight-color: transparent;
@@ -309,11 +313,6 @@
 
     /* Desktop / wide screens: vertical video centered, side edges fade into black */
     @media (min-width: 768px) and (min-aspect-ratio: 3/4) {
-      .frame {
-        width: auto;
-        height: 100%;
-        aspect-ratio: 9 / 16;
-      }
       .fade-side { display: block; }
     }
     /* Short screens (small phones, in-app browsers with toolbars) */
@@ -330,32 +329,34 @@
              poster="poster.jpg" disablepictureinpicture>
         <source src="video.mp4" type="video/mp4">
       </video>
-      <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Activar sonido" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor" stroke="none"/>
-          <g class="off"><path d="M16 9l5 6M21 9l-5 6"/></g>
-          <g class="on"><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></g>
-        </svg>
-      </button>
       <div class="fade-side fade-left" aria-hidden="true"></div>
       <div class="fade-side fade-right" aria-hidden="true"></div>
-      <div class="fade-bottom" aria-hidden="true"></div>
+    </div>
+
+    <div class="fade-bottom" aria-hidden="true"></div>
+
+    <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Activar sonido" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor" stroke="none"/>
+        <g class="off"><path d="M16 9l5 6M21 9l-5 6"/></g>
+        <g class="on"><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></g>
+      </svg>
+    </button>
 
     <div class="lower">
-    <div class="count" id="count" role="timer" aria-live="off" aria-label="Cuenta regresiva">
-      <div class="unit"><span class="num" id="d">--</span><span class="lbl">Días</span></div>
-      <span class="sep" aria-hidden="true">·</span>
-      <div class="unit"><span class="num" id="h">--</span><span class="lbl">Horas</span></div>
-      <span class="sep" aria-hidden="true">·</span>
-      <div class="unit"><span class="num" id="m">--</span><span class="lbl">Min</span></div>
-      <span class="sep" aria-hidden="true">·</span>
-      <div class="unit"><span class="num" id="s">--</span><span class="lbl">Seg</span></div>
-    </div>
+      <div class="count" id="count" role="timer" aria-live="off" aria-label="Cuenta regresiva">
+        <div class="unit"><span class="num" id="d">--</span><span class="lbl">Días</span></div>
+        <span class="sep" aria-hidden="true">·</span>
+        <div class="unit"><span class="num" id="h">--</span><span class="lbl">Horas</span></div>
+        <span class="sep" aria-hidden="true">·</span>
+        <div class="unit"><span class="num" id="m">--</span><span class="lbl">Min</span></div>
+        <span class="sep" aria-hidden="true">·</span>
+        <div class="unit"><span class="num" id="s">--</span><span class="lbl">Seg</span></div>
+      </div>
 
-    <p class="today" id="today">¡Hoy es el día!</p>
+      <p class="today" id="today">¡Hoy es el día!</p>
 
-    <a class="reservar" href="https://wa.me/529831196817?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20para%20el%209%20de%20enero%20%F0%9F%8E%89" target="_blank" rel="noopener"><span>Reservar</span></a>
-    </div>
+      <a class="reservar" href="https://wa.me/529831196817?text=Hola%2C%20quiero%20confirmar%20mi%20asistencia%20para%20el%209%20de%20enero%20%F0%9F%8E%89" target="_blank" rel="noopener" aria-label="Confirmar asistencia por WhatsApp"><span>Confirmar asistencia</span></a>
     </div>
   </main>
 
@@ -410,7 +411,7 @@
       video.addEventListener('loadeddata', ready);
       video.addEventListener('playing', ready);
       if (video.readyState >= 2) ready();
-      // Pantalla completa + sonido en el primer toque (excepto "Reservar")
+      // Pantalla completa + sonido en el primer toque (excepto el botón de confirmar asistencia)
       var firstTapDone = false;
       function enterFullscreen() {
         try {

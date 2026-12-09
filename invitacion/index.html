@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <title>Invitación · TMB Magic Box</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Tienes una invitación de TMB Magic Box.">
+  <meta property="og:title" content="Invitación · TMB Magic Box">
+  <meta property="og:description" content="Tienes una invitación de TMB Magic Box.">
+  <meta property="og:image" content="https://tmbmagicbox.studio/assets/og/og-tmb-v1.jpg">
+  <meta property="og:url" content="https://tmbmagicbox.studio/invitacion/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TMB Magicbox">
+  <meta property="og:locale" content="es_MX">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #F5E6A8;
+      --gold-deep: #A67C1E;
+      --gold-line: rgba(212, 175, 55, 0.55);
+      --serif: 'Cinzel', 'Times New Roman', serif;
+      --sans: 'Montserrat', system-ui, sans-serif;
+    }
+
+    html, body { height: 100%; background: #000; }
+    body {
+      color: #fff;
+      font-family: var(--sans);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Soft cinematic glow behind the video */
+    .stage {
+      position: relative;
+      height: 100vh;
+      height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(18px, 3.2vh, 36px);
+      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(ellipse 60% 45% at 50% 42%, rgba(212, 175, 55, 0.07) 0%, rgba(0,0,0,0) 70%),
+        #000;
+    }
+
+    /* ── Video ── */
+    .frame {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      height: min(72svh, calc((100vw - 32px) * 16 / 9));
+      max-height: calc(100svh - 230px);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #050505;
+      box-shadow:
+        0 0 0 1px rgba(212, 175, 55, 0.22),
+        0 30px 80px rgba(0, 0, 0, 0.9),
+        0 0 60px rgba(212, 175, 55, 0.06);
+      animation: rise 1.4s cubic-bezier(.2,.7,.2,1) both;
+    }
+    video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #050505;
+    }
+
+    .sound {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(0, 0, 0, 0.45);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      transition: border-color .3s, background .3s, transform .2s;
+    }
+    .sound[hidden] { display: none; }
+    .sound:hover { border-color: var(--gold-light); background: rgba(0,0,0,.6); }
+    .sound:active { transform: scale(.94); }
+    .sound:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+    .sound svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .sound .on { display: none; }
+    .sound[aria-pressed="true"] .on { display: inline; }
+    .sound[aria-pressed="true"] .off { display: none; }
+
+    /* ── Countdown ── */
+    .count {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: clamp(10px, 3vw, 26px);
+      animation: rise 1.4s .25s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 2.2em;
+    }
+    .num {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(34px, 9vw, 58px);
+      line-height: 1;
+      font-variant-numeric: tabular-nums lining-nums;
+      font-feature-settings: "tnum" 1, "lnum" 1;
+      display: inline-block;
+      min-width: 2ch;
+      text-align: center;
+      background: linear-gradient(180deg,
+        #FFF6D0 0%,
+        #F5E6A8 18%,
+        #D4AF37 42%,
+        #A67C1E 58%,
+        #E8CC72 76%,
+        #F9EFC0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 0 rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(212,175,55,.18));
+    }
+    .lbl {
+      margin-top: 8px;
+      font-family: var(--sans);
+      font-weight: 300;
+      font-size: clamp(8px, 2.2vw, 11px);
+      letter-spacing: .34em;
+      text-indent: .34em; /* balance the trailing letter-spacing */
+      text-transform: uppercase;
+      color: rgba(212, 175, 55, 0.55);
+    }
+    .sep {
+      font-family: var(--serif);
+      font-size: clamp(26px, 7vw, 44px);
+      line-height: 1.05;
+      color: rgba(212, 175, 55, 0.35);
+      transform: translateY(-2px);
+    }
+
+    /* ── Below the video: countdown / "hoy" + Reservar ── */
+    .lower {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(16px, 2.6vh, 28px);
+    }
+
+    .reservar {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      min-width: 220px;
+      padding: 14px 48px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.7);
+      background: transparent;
+      color: #EFD98F;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 15px;
+      letter-spacing: .32em;
+      text-indent: .32em; /* balance trailing letter-spacing */
+      text-transform: uppercase;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.08), inset 0 0 18px rgba(212, 175, 55, 0.04);
+      transition: color .4s ease, border-color .4s ease, box-shadow .4s ease, transform .2s ease;
+      animation: rise 1.4s .45s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .reservar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient(180deg, #FBF1C4 0%, #EBD585 28%, #D4AF37 62%, #B08A24 100%);
+      opacity: 0;
+      transition: opacity .4s ease;
+    }
+    .reservar span { position: relative; }
+    .reservar:hover, .reservar:focus-visible, .reservar:active {
+      color: #14100a;
+      border-color: #F5E6A8;
+      box-shadow: 0 0 34px rgba(212, 175, 55, 0.28);
+    }
+    .reservar:hover::before, .reservar:focus-visible::before, .reservar:active::before { opacity: 1; }
+    .reservar:active { transform: scale(.97); }
+    .reservar:focus-visible { outline: 2px solid #F5E6A8; outline-offset: 3px; }
+
+    /* ── End state ── */
+    .today {
+      display: none;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(26px, 7vw, 44px);
+      letter-spacing: .08em;
+      background: linear-gradient(180deg, #FFF6D0 0%, #F5E6A8 25%, #D4AF37 55%, #E8CC72 80%, #F9EFC0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(212,175,55,.25));
+      animation: rise 1.4s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .stage.done .count { display: none; }
+    .stage.done .today { display: block; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .frame, .count, .today, .reservar { animation: none; }
+    }
+
+    /* Desktop: video ~80vh max, keep countdown visible */
+    @media (min-width: 768px) {
+      .frame { height: min(72svh, calc(100svh - 250px)); border-radius: 20px; }
+    }
+    /* Short landscape screens: video beside the countdown */
+    @media (orientation: landscape) and (max-height: 520px) {
+      .stage { flex-direction: row; gap: 32px; }
+      .frame { height: calc(100svh - 32px); max-height: none; }
+      .lower { align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <div class="frame">
+      <video id="video" autoplay muted loop playsinline webkit-playsinline preload="metadata"
+             poster="poster.jpg" disablepictureinpicture>
+        <source src="video.mp4" type="video/mp4">
+      </video>
+      <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Activar sonido" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor" stroke="none"/>
+          <g class="off"><path d="M16 9l5 6M21 9l-5 6"/></g>
+          <g class="on"><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></g>
+        </svg>
+      </button>
+    </div>
+
+    <div class="lower">
+    <div class="count" id="count" role="timer" aria-live="off" aria-label="Cuenta regresiva">
+      <div class="unit"><span class="num" id="d">--</span><span class="lbl">Días</span></div>
+      <span class="sep" aria-hidden="true">·</span>
+      <div class="unit"><span class="num" id="h">--</span><span class="lbl">Horas</span></div>
+      <span class="sep" aria-hidden="true">·</span>
+      <div class="unit"><span class="num" id="m">--</span><span class="lbl">Min</span></div>
+      <span class="sep" aria-hidden="true">·</span>
+      <div class="unit"><span class="num" id="s">--</span><span class="lbl">Seg</span></div>
+    </div>
+
+    <p class="today" id="today">¡Hoy es el día!</p>
+
+    <a class="reservar" href="https://wa.me/529831196817?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20para%20el%209%20de%20enero%20%F0%9F%8E%89" target="_blank" rel="noopener"><span>Reservar</span></a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      // 9 de enero de 2027, 00:00 hora Cancún (UTC-5)
+      var TARGET = Date.parse('2027-01-09T00:00:00-05:00');
+      var stage = document.getElementById('stage');
+      var el = {
+        d: document.getElementById('d'),
+        h: document.getElementById('h'),
+        m: document.getElementById('m'),
+        s: document.getElementById('s')
+      };
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function tick() {
+        var diff = TARGET - Date.now();
+        if (diff <= 0) {
+          stage.classList.add('done');
+          return;
+        }
+        var t = Math.floor(diff / 1000);
+        el.d.textContent = pad(Math.floor(t / 86400));
+        el.h.textContent = pad(Math.floor(t % 86400 / 3600));
+        el.m.textContent = pad(Math.floor(t % 3600 / 60));
+        el.s.textContent = pad(t % 60);
+        setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
+      }
+      tick();
+
+      // Sonido
+      var video = document.getElementById('video');
+      var btn = document.getElementById('sound');
+      function sync() {
+        var on = !video.muted && video.volume > 0;
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.setAttribute('aria-label', on ? 'Silenciar' : 'Activar sonido');
+      }
+      btn.addEventListener('click', function () {
+        video.muted = !video.muted;
+        if (!video.muted) {
+          video.volume = 1;
+          var p = video.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+        sync();
+      });
+      // El botón de sonido solo aparece cuando el video ya cargó
+      function ready() {
+        btn.hidden = false;
+      }
+      video.addEventListener('loadeddata', ready);
+      video.addEventListener('playing', ready);
+      if (video.readyState >= 2) ready();
+      // Intentar reproducir (por si el navegador bloquea el autoplay)
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    })();
+  </script>
+  <script src="/assets/track.js" defer></script>
+</body>
+</html>

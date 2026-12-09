@@ -178,7 +178,34 @@
     .sound[aria-pressed="true"] .on { display: inline; }
     .sound[aria-pressed="true"] .off { display: none; }
 
-    /* ── Overlay content at the bottom: countdown + Reservar ── */
+    /* Full-area WhatsApp link over the video (below the mute button) */
+    .video-link {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: block;
+      background: transparent;
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+    }
+    .video-link:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: -6px;
+    }
+
+    /* Countdown + gradient appear only from second 42 of the video (fade ~0.8 s) */
+    .reveal {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .8s ease, visibility 0s linear .8s;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .8s ease, visibility 0s linear 0s;
+    }
+
+    /* ── Overlay content at the bottom: countdown + hint ── */
     .lower {
       position: absolute;
       left: 0; right: 0; bottom: 0;
@@ -186,15 +213,28 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(14px, 2.4dvh, 24px);
+      gap: clamp(12px, 2dvh, 20px);
       padding: 0 16px var(--pad-bottom);
+      pointer-events: none;
+    }
+
+    .tap-hint {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(8px, 2.32vw, 10.4px);
+      letter-spacing: .22em;
+      text-indent: .22em;
+      text-transform: uppercase;
+      color: #E8CC72;
+      text-align: center;
+      text-shadow: 0 1px 6px rgba(0,0,0,.8);
     }
 
     .count {
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      gap: clamp(10px, 3vw, 26px);
+      gap: clamp(8px, 2.4vw, 20.8px);
       animation: rise 1.4s .25s cubic-bezier(.2,.7,.2,1) both;
     }
     .unit {
@@ -206,7 +246,7 @@
     .num {
       font-family: var(--serif);
       font-weight: 500;
-      font-size: clamp(32px, min(9vw, 6.4dvh), 58px);
+      font-size: clamp(25.6px, min(7.2vw, 5.12dvh), 46.4px);
       line-height: 1;
       font-variant-numeric: tabular-nums lining-nums;
       font-feature-settings: "tnum" 1, "lnum" 1;
@@ -227,10 +267,10 @@
       filter: drop-shadow(0 1px 0 rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(212,175,55,.18));
     }
     .lbl {
-      margin-top: 8px;
+      margin-top: 6px;
       font-family: var(--sans);
       font-weight: 300;
-      font-size: clamp(8px, 2.2vw, 11px);
+      font-size: clamp(6.4px, 1.76vw, 8.8px);
       letter-spacing: .34em;
       text-indent: .34em;
       text-transform: uppercase;
@@ -238,66 +278,18 @@
     }
     .sep {
       font-family: var(--serif);
-      font-size: clamp(24px, 7vw, 44px);
+      font-size: clamp(19.2px, 5.6vw, 35.2px);
       line-height: 1.05;
       color: rgba(212, 175, 55, 0.4);
       transform: translateY(-2px);
     }
-
-    .reservar {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 52px;
-      min-width: 220px;
-      padding: 14px 34px 13px;
-      border-radius: 999px;
-      border: 1px solid rgba(212, 175, 55, 0.75);
-      background: rgba(0, 0, 0, 0.35);
-      color: #EFD98F;
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: clamp(12px, 3.6vw, 15px);
-      letter-spacing: .18em;
-      text-indent: .18em;
-      white-space: nowrap;
-      max-width: calc(100vw - 32px);
-      text-transform: uppercase;
-      text-decoration: none;
-      -webkit-tap-highlight-color: transparent;
-      box-shadow: 0 0 24px rgba(212, 175, 55, 0.10), inset 0 0 18px rgba(212, 175, 55, 0.04);
-      transition: color .4s ease, border-color .4s ease, box-shadow .4s ease, transform .2s ease;
-      animation: rise 1.4s .45s cubic-bezier(.2,.7,.2,1) both;
-    }
-    .reservar::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      border-radius: inherit;
-      background: linear-gradient(180deg, #FBF1C4 0%, #EBD585 28%, #D4AF37 62%, #B08A24 100%);
-      opacity: 0;
-      transition: opacity .4s ease;
-    }
-    .reservar span { position: relative; }
-    .reservar:hover, .reservar:focus-visible, .reservar:active {
-      color: #14100a;
-      border-color: #F5E6A8;
-      box-shadow: 0 0 34px rgba(212, 175, 55, 0.28);
-    }
-    .reservar:hover::before, .reservar:focus-visible::before, .reservar:active::before { opacity: 1; }
-    .reservar:active { transform: scale(.97); }
-    .reservar:focus-visible { outline: 2px solid #F5E6A8; outline-offset: 3px; }
 
     /* ── End state ── */
     .today {
       display: none;
       font-family: var(--serif);
       font-weight: 500;
-      font-size: clamp(26px, min(7vw, 5.5dvh), 44px);
+      font-size: clamp(20.8px, min(5.6vw, 4.4dvh), 35.2px);
       letter-spacing: .08em;
       background: linear-gradient(180deg, #FFF6D0 0%, #F5E6A8 25%, #D4AF37 55%, #E8CC72 80%, #F9EFC0 100%);
       -webkit-background-clip: text;
@@ -315,7 +307,8 @@
       to   { opacity: 1; transform: translateY(0); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .count, .today, .reservar { animation: none; }
+      .count, .today { animation: none; }
+      .reveal { transition: none; }
     }
 
     /* Desktop / wide screens: vertical video centered, side edges fade into black */
@@ -324,13 +317,15 @@
     }
     /* Short screens (small phones, in-app browsers with toolbars) */
     @media (max-height: 700px) {
-      .lower { gap: 12px; }
-      .reservar { min-height: 48px; padding-top: 12px; padding-bottom: 11px; }
+      .lower { gap: 10px; }
     }
   </style>
 </head>
 <body>
   <main class="stage" id="stage">
+    <!-- Toda el área del video es el enlace a WhatsApp -->
+    <a class="video-link" id="wa-link" href="https://wa.me/529831196817?text=Hola%2C%20quiero%20confirmar%20mi%20asistencia%20para%20los%20XV%20de%20Kelly%20%F0%9F%8E%89" target="_blank" rel="noopener" aria-label="Confirmar asistencia por WhatsApp"></a>
+
     <div class="frame">
       <video id="video" autoplay muted loop playsinline webkit-playsinline preload="metadata"
              poster="poster.jpg" disablepictureinpicture>
@@ -340,7 +335,7 @@
       <div class="fade-side fade-right" aria-hidden="true"></div>
     </div>
 
-    <div class="fade-bottom" aria-hidden="true"></div>
+    <div class="fade-bottom reveal" aria-hidden="true"></div>
 
     <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Activar sonido" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -350,7 +345,7 @@
       </svg>
     </button>
 
-    <div class="lower">
+    <div class="lower reveal">
       <div class="count" id="count" role="timer" aria-live="off" aria-label="Cuenta regresiva">
         <div class="unit"><span class="num" id="d">--</span><span class="lbl">Días</span></div>
         <span class="sep" aria-hidden="true">·</span>
@@ -363,7 +358,7 @@
 
       <p class="today" id="today">¡Hoy es el día!</p>
 
-      <a class="reservar" href="https://wa.me/529831196817?text=Hola%2C%20quiero%20confirmar%20mi%20asistencia%20para%20los%20XV%20de%20Kelly%20%F0%9F%8E%89" target="_blank" rel="noopener" aria-label="Confirmar asistencia por WhatsApp"><span>Confirmar asistencia</span></a>
+      <p class="tap-hint">Toca para confirmar tu asistencia</p>
     </div>
   </main>
 
@@ -418,37 +413,41 @@
       video.addEventListener('loadeddata', ready);
       video.addEventListener('playing', ready);
       if (video.readyState >= 2) ready();
-      // Pantalla completa + sonido en el primer toque (excepto el botón de confirmar asistencia)
-      var firstTapDone = false;
-      function enterFullscreen() {
-        try {
-          var root = document.documentElement;
-          if (document.fullscreenElement || document.webkitFullscreenElement) return;
-          var req = root.requestFullscreen || root.webkitRequestFullscreen;
-          if (req) {
-            var fp = req.call(root, { navigationUI: 'hide' });
-            if (fp && fp.catch) fp.catch(function () {});
-          }
-        } catch (e) {}
+      // El botón de sonido solo alterna el sonido; no abre el enlace de WhatsApp
+      btn.addEventListener('click', function (e) { e.stopPropagation(); });
+      btn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+      btn.addEventListener('touchstart', function (e) { e.stopPropagation(); }, { passive: true });
+
+      // Contador + degradado: ocultos al inicio; aparecen en el segundo 42 del video
+      // y se ocultan cuando el video vuelve a empezar (en cada vuelta del loop).
+      var REVEAL_AT = 42;
+      var revealEls = document.querySelectorAll('.reveal');
+      var revealed = null;
+      function setRevealed(on) {
+        if (on === revealed) return;
+        revealed = on;
+        for (var i = 0; i < revealEls.length; i++) revealEls[i].classList.toggle('is-visible', on);
       }
-      document.addEventListener('click', function (e) {
-        if (firstTapDone) return;
-        var t = e.target;
-        if (t && t.closest && t.closest('.reservar')) return;
-        firstTapDone = true;
-        enterFullscreen();
-        // Si el toque fue en el botón de sonido, ese botón ya decide el sonido
-        if (t && t.closest && t.closest('.sound')) return;
-        try {
-          if (video.muted) {
-            video.muted = false;
-            video.volume = 1;
-            var up = video.play();
-            if (up && up.catch) up.catch(function () {});
-            sync();
-          }
-        } catch (e) {}
-      }, true);
+      function revealThreshold() {
+        var d = video.duration;
+        // Si el video durara menos de 42 s, mostrarlo en el último cuarto
+        if (isFinite(d) && d > 0 && d < REVEAL_AT) return d * 0.75;
+        return REVEAL_AT;
+      }
+      function checkReveal() {
+        var t = video.currentTime || 0;
+        setRevealed(t >= revealThreshold() && !(video.ended && !video.loop));
+      }
+      setRevealed(false);
+      video.addEventListener('timeupdate', checkReveal);
+      video.addEventListener('seeked', checkReveal);
+      video.addEventListener('seeking', checkReveal);
+      video.addEventListener('loadedmetadata', checkReveal);
+      video.addEventListener('ended', checkReveal);
+      (function rafLoop() {
+        checkReveal();
+        requestAnimationFrame(rafLoop);
+      })();
 
       // Intentar reproducir (por si el navegador bloquea el autoplay)
       var p = video.play();

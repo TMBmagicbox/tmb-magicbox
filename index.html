@@ -3362,7 +3362,7 @@ const CLIENTES = [
 
     function esc(value) {
       return String(value ?? "").replace(/[&<>"']/g, function (c) {
-        return { "&": "&", "<": "<", ">": ">", '"': """, "'": "&#39;" }[c];
+        var A = "&"; return { "&": A + "amp;", "<": A + "lt;", ">": A + "gt;", '"': A + "quot;", "'": A + "#39;" }[c];
       });
     }
 

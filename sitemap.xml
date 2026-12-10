@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tmbmagicbox.studio/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://tmbmagicbox.studio/films/</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://tmbmagicbox.studio/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://tmbmagicbox.studio/produccion-audiovisual-cancun/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://tmbmagicbox.studio/video-con-dron-cancun/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://tmbmagicbox.studio/films/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://tmbmagicbox.studio/djbarbas/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://tmbmagicbox.studio/arknag/</loc><lastmod>2026-11-18</lastmod></url>
 </urlset>

@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>Bass Nomads · Sesiones electrónicas en la playa · Caribe Mexicano</title>
+<meta name="description" content="Bass Nomads: sesiones electrónicas íntimas en la playa, de deep house al atardecer a techno sabroso de noche. Caribe Mexicano. Producción audiovisual de TMB Magic Box.">
+<link rel="canonical" href="https://tmbmagicbox.studio/bassnomads/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="TMB Magic Box">
+<meta property="og:url" content="https://tmbmagicbox.studio/bassnomads/">
+<meta property="og:title" content="Bass Nomads · Sesiones electrónicas en la playa">
+<meta property="og:description" content="Deep House → Techno · Caribe Mexicano. Sesiones íntimas del atardecer a la noche.">
+<meta property="og:image" content="https://tmbmagicbox.studio/bassnomads/og/og-bassnomads-v1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sesión Bass Nomads al atardecer en la playa, con cabina, bocinas y el Caribe de fondo.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bass Nomads · Sesiones electrónicas en la playa">
+<meta name="twitter:description" content="Deep House → Techno · Caribe Mexicano. Sesiones íntimas del atardecer a la noche.">
+<meta name="twitter:image" content="https://tmbmagicbox.studio/bassnomads/og/og-bassnomads-v1.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+  {"@type":"MusicGroup","name":"Bass Nomads","url":"https://tmbmagicbox.studio/bassnomads/","genre":["Deep House","Melodic Techno"],"description":"Sesiones electrónicas en la playa, del atardecer a la noche, en el Caribe Mexicano.","image":"https://tmbmagicbox.studio/bassnomads/og/og-bassnomads-v1.jpg","logo":"https://tmbmagicbox.studio/bassnomads/assets/isotipo-blanco.png","areaServed":[{"@type":"City","name":"Cancún"},{"@type":"Place","name":"Riviera Maya"}],"parentOrganization":{"@type":"Organization","name":"TMB Magic Box","url":"https://tmbmagicbox.studio/","email":"ventas@tmbmagicbox.studio","telephone":"+52 998 559 2883"}},
+  {"@type":"MusicPlaylist","name":"Bass Nomads · Set Piloto #1","numTracks":16,"url":"https://tmbmagicbox.studio/bassnomads/#set"}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080b;
+  --bg2:#0c0e13;
+  --ink:#f4efe6;
+  --mute:#b7b1a6;
+  --line:rgba(244,239,230,.12);
+  --sand:#d4b483;
+  --amber:#c4784a;
+  --sea:#7aa3a6;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:Montserrat,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font-family:inherit}
+.w{width:min(1120px,calc(100% - 40px));margin:0 auto}
+.k{margin:0 0 10px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--sand);font-weight:600}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.01em;margin:0}
+h2{font-size:clamp(36px,6vw,64px);line-height:.95}
+.lead{color:var(--mute);font-size:16px;max-width:42rem}
+
+nav{
+  position:fixed;inset:0 0 auto 0;z-index:20;height:68px;
+  display:flex;align-items:center;
+  background:linear-gradient(180deg,rgba(7,8,11,.72),rgba(7,8,11,0));
+  transition:background .3s,border-color .3s,backdrop-filter .3s;
+}
+nav.solid{background:rgba(7,8,11,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:28px;width:auto}
+.brand span{font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:600}
+.nav-r{display:flex;align-items:center;gap:22px}
+.nav-r a{text-decoration:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ddd6c8;font-weight:500}
+.nav-r a:hover{color:#fff}
+.nav-r .tmb{opacity:.7;letter-spacing:.08em;text-transform:none;font-size:12px}
+@media(max-width:760px){
+  .nav-r .hide-sm{display:none}
+  .brand span{display:none}
+  nav{height:60px}
+}
+
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#05060a}
+.hero picture,.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center}
+#set,#concepto,#booking{scroll-margin-top:76px}
+.hero:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 42%,transparent 28%,rgba(7,8,11,.28) 62%,rgba(7,8,11,.82) 100%),
+    linear-gradient(180deg,rgba(7,8,11,.35) 0%,transparent 28%,transparent 58%,rgba(7,8,11,.88) 100%);
+}
+.hero .w{position:relative;z-index:2;padding:0 0 56px;width:min(1120px,calc(100% - 40px))}
+@media (max-width:900px){
+  .hero img.bg{object-position:center 42%}
+  .hero .w{padding:0 0 36px}
+}
+.hero .tag{margin:0 0 18px;max-width:34rem;color:#efe8dc;font-size:15px;letter-spacing:.04em}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;
+  font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid transparent;cursor:pointer;
+}
+.b1{background:var(--ink);color:#111}
+.b1:hover{background:#fff}
+.b2{border-color:rgba(244,239,230,.35);color:var(--ink);background:rgba(7,8,11,.25)}
+.b2:hover{border-color:var(--sand);color:#fff}
+
+section{padding:88px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+
+.set{background:linear-gradient(180deg,#07080b,#0b0d12 40%,#07080b)}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;
+  padding:6px 12px;border-radius:999px;border:1px solid rgba(212,180,131,.35);
+  color:var(--sand);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;
+}
+.player-shell{
+  position:relative;border-radius:18px;overflow:hidden;background:#000;
+  border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.45);
+  aspect-ratio:16/9;
+}
+.player-shell iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player-meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.now{color:var(--mute);font-size:13px}
+.now b{color:var(--ink);font-weight:600}
+.player-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+.bpm{
+  margin:28px 0 8px;padding:18px 16px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02)
+}
+.bpm-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:12px}
+.bpm-top span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.bpm-top b{font-family:var(--serif);font-size:28px;font-weight:500}
+.bars{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;align-items:end;height:72px}
+.bars i{display:block;border-radius:4px 4px 2px 2px;background:rgba(212,180,131,.28);min-height:10px;transition:background .2s,transform .2s}
+.bars i.on{background:var(--sand);transform:scaleY(1.04)}
+.bars i.past{background:rgba(196,120,74,.55)}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 14px}
+.filters button{
+  border:1px solid var(--line);background:transparent;color:var(--mute);
+  border-radius:999px;padding:8px 14px;font-size:12px;letter-spacing:.04em;cursor:pointer
+}
+.filters button.on,.filters button:hover{color:var(--ink);border-color:rgba(212,180,131,.5);background:rgba(212,180,131,.08)}
+
+.tracks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tracks li{border-bottom:1px solid var(--line)}
+.tracks li[hidden]{display:none}
+.tracks button{
+  width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;
+  padding:14px 6px;background:transparent;border:0;color:inherit;text-align:left;cursor:pointer
+}
+.tracks button:hover,.tracks li.on button{background:rgba(255,255,255,.03)}
+.tracks .n{font-family:var(--serif);font-size:22px;color:var(--mute)}
+.tracks li.on .n{color:var(--sand)}
+.tracks b{display:block;font-size:14px;font-weight:600}
+.tracks small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.meta-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:11px;letter-spacing:.06em;color:#ddd6c8;border:1px solid var(--line);border-radius:999px;padding:3px 8px}
+@media(max-width:640px){
+  .tracks button{grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto}
+  .meta-r{grid-column:2;justify-content:flex-start}
+  .bars{gap:3px;height:56px}
+}
+
+.concept{background:#090b10}
+.concept-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.concept figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.concept img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.concept p{color:var(--mute);font-size:16px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.facts div{border-top:1px solid var(--line);padding-top:12px}
+.facts b{display:block;font-family:var(--serif);font-size:26px;font-weight:500}
+.facts span{color:var(--mute);font-size:13px}
+@media(max-width:860px){
+  .concept-grid,.facts{grid-template-columns:1fr}
+  section{padding:68px 0}
+}
+
+.book .panel{
+  border:1px solid var(--line);border-radius:24px;padding:48px 28px;text-align:center;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(196,120,74,.16),transparent 55%),
+    linear-gradient(180deg,#12141b,#0a0b10);
+}
+.book p{margin:14px auto 22px;max-width:36rem;color:var(--mute)}
+.book .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+footer{border-top:1px solid var(--line);padding:28px 0 36px;color:#8d877c;font-size:13px}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer a{text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+footer img{height:22px;width:auto;opacity:.8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="w">
+    <a class="brand" href="#inicio" aria-label="Bass Nomads">
+      <img src="assets/isotipo-blanco.png" alt="">
+      <span>Bass Nomads</span>
+    </a>
+    <div class="nav-r">
+      <a class="hide-sm" href="#set">Set</a>
+      <a class="hide-sm" href="#concepto">Concepto</a>
+      <a class="hide-sm" href="#booking">Booking</a>
+      <a class="tmb" href="https://tmbmagicbox.studio/">tmbmagicbox.studio</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <picture>
+    <source media="(max-width:900px)" srcset="assets/hero-mobile.webp" type="image/webp">
+    <source media="(max-width:900px)" srcset="assets/hero-mobile.jpg">
+    <source srcset="assets/hero.webp" type="image/webp">
+    <img class="bg" src="assets/hero.jpg" alt="Bass Nomads: wordmark blanco sobre una sesión al atardecer en la playa">
+  </picture>
+  <div class="w">
+    <p class="tag">Sesiones electrónicas en la playa · Deep House → Techno · Caribe Mexicano</p>
+    <a class="btn b1" href="#set">Escuchar Set Piloto #1</a>
+  </div>
+</header>
+
+<section class="set" id="set">
+  <div class="w">
+    <div class="sec-head">
+      <div>
+        <p class="k">En cabina</p>
+        <h2>Set Piloto #1</h2>
+      </div>
+      <p class="lead">1 hora · 118 → 127 BPM. Del sunset deep house al techno de noche, en el orden del set.</p>
+    </div>
+    <p class="badge">Selección de prueba · Próximamente set continuo mezclado</p>
+    <div class="player-shell" id="playerShell">
+      <iframe id="player" title="Bass Nomads · Set Piloto #1" src="https://www.youtube.com/embed/BhHvnD-i98Q?rel=0&amp;modestbranding=1&amp;playsinline=1&amp;playlist=NC2VPooFyPA,KazlsXsuY8Q,VYFuJBqyLt8,bpiNMXkMx1I,4s5R9Wy7P3g,QDpp37gqN34,aEzODi_zUAY,Zk1rGxgdjW4,nnp127zqP9c,CV4nG_zUbSk,vQFC6HtZueQ,CPl55mSmack,U9a9VlB57jk,q6IuNixSuPY,lFtR6JAJF7w" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <div class="player-meta">
+      <p class="now" id="now">Ahora: <b>Bedouin – Set The Controls For The Heart Of The Sun</b></p>
+      <div class="player-actions">
+        <a class="btn b2" id="ytFallback" href="https://www.youtube.com/watch_videos?video_ids=BhHvnD-i98Q,NC2VPooFyPA,KazlsXsuY8Q,VYFuJBqyLt8,bpiNMXkMx1I,4s5R9Wy7P3g,QDpp37gqN34,aEzODi_zUAY,Zk1rGxgdjW4,nnp127zqP9c,CV4nG_zUbSk,vQFC6HtZueQ,CPl55mSmack,U9a9VlB57jk,q6IuNixSuPY,lFtR6JAJF7w" target="_blank" rel="noopener">Abrir playlist completa en YouTube</a>
+      </div>
+    </div>
+
+    <div class="bpm" aria-hidden="true">
+      <div class="bpm-top"><span>Progresión BPM</span><b id="bpmNow">118</b></div>
+      <div class="bars" id="bars"></div>
+    </div>
+
+    <div class="filters" id="filters" role="tablist" aria-label="Filtrar por acto">
+      <button type="button" class="on" data-act="0">Todo</button>
+      <button type="button" data-act="1">1 · Sunset Deep House</button>
+      <button type="button" data-act="2">2 · Puente Afro &amp; Melodic</button>
+      <button type="button" data-act="3">3 · Techno Sabroso</button>
+    </div>
+    <ol class="tracks" id="tracks"></ol>
+  </div>
+</section>
+
+<section class="concept" id="concepto">
+  <div class="w concept-grid">
+    <figure>
+      <picture>
+        <source srcset="assets/playa.webp" type="image/webp">
+        <img src="assets/playa.jpg" alt="Sesión Bass Nomads en la playa al caer la tarde, con cabina portátil, bocinas y el mar de fondo">
+      </picture>
+    </figure>
+    <div>
+      <p class="k">Concepto</p>
+      <h2>Del atardecer a la noche</h2>
+      <p>Bass Nomads es una sesión nómada: íntima, cuidada y pensada para la playa. El set abre en deep house cuando baja el sol y avanza, sin prisa, hacia un techno sabroso cuando el Caribe ya está oscuro.</p>
+      <p>Llevamos sonido de calidad con el equipo de DJ Barbas y producimos el registro audiovisual en TMB Magic Box. Locaciones del Caribe Mexicano, de Cancún a la Riviera Maya: beach clubs, marcas y espacios privados que quieran una noche con pulso propio.</p>
+      <div class="facts">
+        <div><b>Sunset</b><span>Deep house al caer la luz</span></div>
+        <div><b>Puente</b><span>Afro y melódico</span></div>
+        <div><b>Noche</b><span>Techno sabroso</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="booking">
+  <div class="w">
+    <div class="panel">
+      <p class="k">Booking</p>
+      <h2>Llevemos la sesión a su playa</h2>
+      <p>Beach clubs, marcas y locaciones privadas: si quieren hospedar una sesión Bass Nomads, escríbannos. Armamos fecha, sonido y producción audiovisual.</p>
+      <div class="row">
+        <a class="btn b1" href="https://wa.me/529985592883?text=Hola%20TMB%20Magic%20Box%2C%20queremos%20una%20sesi%C3%B3n%20Bass%20Nomads." target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn b2" href="mailto:ventas@tmbmagicbox.studio?subject=Bass%20Nomads%20%C2%B7%20Booking">ventas@tmbmagicbox.studio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <span>© 2026 Bass Nomads · Caribe Mexicano</span>
+    <a href="https://tmbmagicbox.studio/">Producción audiovisual por TMB Magic Box <img src="/p/logo.png" alt="TMB Magic Box"></a>
+  </div>
+</footer>
+
+<script>
+/*
+  SETS · cambia el reproductor en una línea cuando exista el set continuo mezclado.
+
+  Hoy Set Piloto #1 usa una playlist de YouTube (pistas oficiales, en orden).
+  Eso sirve para probar la página. Un set YA MEZCLADO (crossfade, una sola pieza)
+  se publica en Mixcloud o SoundCloud y se cambia así:
+
+    player: { type: 'mixcloud', url: 'https://www.mixcloud.com/USUARIO/set-piloto-1/' }
+    player: { type: 'soundcloud', url: 'https://soundcloud.com/USUARIO/set-piloto-1' }
+
+  type: 'youtube-playlist' deja el embed actual.
+*/
+var SETS = [
+  {
+    id: 'piloto-1',
+    title: 'Set Piloto #1',
+    badge: 'Selección de prueba · Próximamente set continuo mezclado',
+    player: {
+      type: 'youtube-playlist',
+      youtubeFirst: 'BhHvnD-i98Q',
+      youtubePlaylist: ['NC2VPooFyPA','KazlsXsuY8Q','VYFuJBqyLt8','bpiNMXkMx1I','4s5R9Wy7P3g','QDpp37gqN34','aEzODi_zUAY','Zk1rGxgdjW4','nnp127zqP9c','CV4nG_zUbSk','vQFC6HtZueQ','CPl55mSmack','U9a9VlB57jk','q6IuNixSuPY','lFtR6JAJF7w']
+      // type: 'mixcloud', url: 'https://www.mixcloud.com/USUARIO/set-piloto-1/'
+      // type: 'soundcloud', url: 'https://soundcloud.com/USUARIO/set-piloto-1'
+    }
+  }
+];
+
+var TRACKS = [
+  {n:1, artist:'Bedouin', title:'Set The Controls For The Heart Of The Sun', bpm:118, key:'11B', act:1, id:'BhHvnD-i98Q'},
+  {n:2, artist:'Nu', title:'Kaiser', bpm:119, key:'10B', act:1, id:'NC2VPooFyPA'},
+  {n:3, artist:'&ME', title:'In Your Eyes', bpm:120, key:'10B', act:1, id:'KazlsXsuY8Q'},
+  {n:4, artist:'Monolink', title:'Sirens', bpm:120, key:'10A', act:1, id:'VYFuJBqyLt8'},
+  {n:5, artist:'Mind Against', title:'Oracle', bpm:120, key:'9A', act:1, id:'bpiNMXkMx1I'},
+  {n:6, artist:'&ME', title:'After Dark', bpm:122, key:'10A', act:2, id:'4s5R9Wy7P3g'},
+  {n:7, artist:'Keinemusik (Rampa, Adam Port, &ME)', title:'Civilist', bpm:123, key:'10A', act:2, id:'QDpp37gqN34'},
+  {n:8, artist:'Adriatique', title:'Womb', bpm:123, key:'10B', act:2, id:'aEzODi_zUAY'},
+  {n:9, artist:'Adriatique', title:'Ray', bpm:123, key:'9B', act:2, id:'Zk1rGxgdjW4'},
+  {n:10, artist:'Rampa', title:'2000', bpm:123, key:'9A', act:2, id:'nnp127zqP9c'},
+  {n:11, artist:'Massano, CamelPhat, Nu-La', title:'Oblivion', bpm:125, key:'8A', act:2, id:'CV4nG_zUbSk'},
+  {n:12, artist:'Tale Of Us', title:'Discochord', bpm:126, key:'8B', act:3, id:'vQFC6HtZueQ'},
+  {n:13, artist:'Argy, TNY', title:'Running', bpm:126, key:'9B', act:3, id:'CPl55mSmack'},
+  {n:14, artist:'Kevin de Vries, SLVR, Stella von Lingen', title:'Life', bpm:126, key:'10B', act:3, id:'U9a9VlB57jk'},
+  {n:15, artist:'CamelPhat, Cari Golden', title:'Freak', bpm:126, key:'10A', act:3, id:'q6IuNixSuPY'},
+  {n:16, artist:'ARTBAT', title:'Flame', bpm:127, key:'9A', act:3, id:'lFtR6JAJF7w'}
+];
+
+var ACTS = {1:'Sunset Deep House',2:'Puente Afro & Melodic',3:'Techno Sabroso'};
+var current = 0;
+var filter = 0;
+
+function youtubeSrc(startIndex, autoplay){
+  var ids = TRACKS.map(function(t){return t.id;});
+  var first = ids[startIndex];
+  var rest = ids.slice(startIndex+1).concat(ids.slice(0, startIndex));
+  var q = 'rel=0&modestbranding=1&playsinline=1&playlist=' + rest.join(',');
+  if(autoplay) q += '&autoplay=1';
+  return 'https://www.youtube.com/embed/' + first + '?' + q;
+}
+
+function mixcloudSrc(url){
+  return 'https://www.mixcloud.com/widget/iframe/?hide_cover=1&feed=' + encodeURIComponent(url);
+}
+function soundcloudSrc(url){
+  return 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(url) + '&color=d4b483&auto_play=false&hide_related=true&show_comments=false';
+}
+
+function mountPlayer(set){
+  var shell = document.getElementById('playerShell');
+  var p = set.player || {};
+  if(p.type === 'mixcloud' && p.url){
+    shell.innerHTML = '<iframe title="'+set.title+'" src="'+mixcloudSrc(p.url)+'" allow="autoplay"></iframe>';
+    return;
+  }
+  if(p.type === 'soundcloud' && p.url){
+    shell.innerHTML = '<iframe title="'+set.title+'" src="'+soundcloudSrc(p.url)+'" allow="autoplay"></iframe>';
+    return;
+  }
+}
+
+function setNow(i){
+  current = i;
+  var t = TRACKS[i];
+  document.getElementById('now').innerHTML = 'Ahora: <b>'+t.artist+' – '+t.title+'</b>';
+  document.getElementById('bpmNow').textContent = t.bpm;
+  Array.prototype.forEach.call(document.querySelectorAll('#tracks li'), function(li, idx){
+    li.classList.toggle('on', idx===i);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#bars i'), function(bar, idx){
+    bar.classList.toggle('on', idx===i);
+    bar.classList.toggle('past', idx<i);
+  });
+}
+
+function playTrack(i){
+  var iframe = document.getElementById('player');
+  if(iframe) iframe.src = youtubeSrc(i, true);
+  setNow(i);
+  document.getElementById('set').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function renderBars(){
+  var min=118, max=127;
+  document.getElementById('bars').innerHTML = TRACKS.map(function(t){
+    var h = 18 + ((t.bpm-min)/(max-min))*54;
+    return '<i style="height:'+h+'%"></i>';
+  }).join('');
+}
+
+function renderTracks(){
+  var ol = document.getElementById('tracks');
+  ol.innerHTML = TRACKS.map(function(t,i){
+    var hide = filter && t.act !== filter ? ' hidden' : '';
+    return '<li class="'+(i===current?'on':'')+'"'+hide+' data-i="'+i+'"><button type="button"><span class="n">'+String(t.n).padStart(2,'0')+'</span><span><b>'+t.artist+' – '+t.title+'</b><small>Acto '+t.act+' · '+ACTS[t.act]+'</small></span><span class="meta-r"><span class="pill">'+t.bpm+' BPM</span><span class="pill">'+t.key+'</span></span></button></li>';
+  }).join('');
+}
+
+document.getElementById('tracks').addEventListener('click', function(e){
+  var li = e.target.closest('li');
+  if(!li) return;
+  playTrack(+li.getAttribute('data-i'));
+});
+
+document.getElementById('filters').addEventListener('click', function(e){
+  var btn = e.target.closest('button');
+  if(!btn) return;
+  filter = +btn.getAttribute('data-act');
+  Array.prototype.forEach.call(this.querySelectorAll('button'), function(b){ b.classList.toggle('on', b===btn); });
+  renderTracks();
+});
+
+mountPlayer(SETS[0]);
+renderBars();
+renderTracks();
+setNow(0);
+
+var nav = document.getElementById('nav');
+function onScroll(){ nav.classList.toggle('solid', window.scrollY > 24); }
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+</script>
+<script src="/assets/track.js" defer></script>
+</body>
+</html>
